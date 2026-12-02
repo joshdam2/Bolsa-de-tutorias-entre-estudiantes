@@ -1,10 +1,11 @@
+
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from '../services/api.js';
 
 const Ctx = createContext();
 export const useAuth = () => useContext(Ctx);
 
-export function AuthProvider({ children }) {
+export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loginOpen, setLoginOpen] = useState(false);
 
@@ -22,4 +23,4 @@ export function AuthProvider({ children }) {
   };
 
   return <Ctx.Provider value={{ user, setUser, login, logout, toggleTutor, loginOpen, setLoginOpen }}>{children}</Ctx.Provider>;
-}
+};
