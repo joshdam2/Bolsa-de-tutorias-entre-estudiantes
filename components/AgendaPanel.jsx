@@ -1,9 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api.js';
 
-export default function AgendaPanel() {
+const AgendaPanel = () => {
   const [a, setA] = useState({ citas: [], comentarios: [] });
-  useEffect(() => { api.agenda().then(setA).catch(() => {}); }, []);
+
+  useEffect(() => {
+    api.agenda().then(setA).catch(() => {});
+  }, []);
+
   return (
     <aside className="side agenda">
       <h3>Mi agenda</h3>
@@ -17,4 +21,6 @@ export default function AgendaPanel() {
         : <p className="muted">Aún no tienes comentarios.</p>}
     </aside>
   );
-}
+};
+
+export default AgendaPanel;
