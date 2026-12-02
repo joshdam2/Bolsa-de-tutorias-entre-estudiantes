@@ -1,4 +1,5 @@
-async function req(path, { method = 'GET', body } = {}) {
+
+const req = async (path, { method = 'GET', body } = {}) => {
   const token = localStorage.getItem('bss_token');
   const res = await fetch('/api' + path, {
     method,
@@ -8,7 +9,7 @@ async function req(path, { method = 'GET', body } = {}) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || 'Error de conexión');
   return data;
-}
+};
 
 export const api = {
   login: (b) => req('/auth/login', { method: 'POST', body: b }),
