@@ -6,12 +6,24 @@ import PostForm from '../components/PostForm.jsx';
 import SearchPanel from '../components/SearchPanel.jsx';
 import AgendaPanel from '../components/AgendaPanel.jsx';
 
-export default function Home() {
+const Home = () => {
   const { user } = useAuth();
   const { posts, q, setQ, reload } = usePosts();
-  const run = (fn) => async (...a) => { try { await fn(...a); reload(); } catch (x) { alert(x.message); } };
+
+  const run = (fn) => async (...a) => {
+    try {
+      await fn(...a);
+      reload();
+    } catch (x) {
+      alert(x.message);
+    }
+  };
+
   const remove = run((id) => api.deletePost(id));
-  const book = run(async (tid, aid) => { await api.book(tid, aid); alert('Tutoría reservada'); });
+  const book = run(async (tid, aid) => {
+    await api.book(tid, aid);
+    alert('Tutoría reservada');
+  });
 
   return (
     <main className="layout">
@@ -24,4 +36,6 @@ export default function Home() {
       {user?.es_tutor ? <AgendaPanel /> : <SearchPanel q={q} setQ={setQ} />}
     </main>
   );
-}
+};
+
+export default Home;
