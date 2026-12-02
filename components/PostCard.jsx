@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
-export default function PostCard({ post, user, onDelete, onBook }) {
+const PostCard = ({ post, user, onDelete, onBook }) => {
   const [slot, setSlot] = useState('');
+
   return (
     <article className="card">
       <div className="card-top">
@@ -25,4 +26,6 @@ export default function PostCard({ post, user, onDelete, onBook }) {
       )}
     </article>
   );
-}
+};
+
+export default PostCard;
