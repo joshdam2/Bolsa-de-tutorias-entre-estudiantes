@@ -1,15 +1,25 @@
 import { useState } from 'react';
 import { api } from '../services/api.js';
 
-export default function PostForm({ onCreated }) {
+const PostForm = ({ onCreated }) => {
   const [materia, setMateria] = useState('');
   const [descripcion, setDescripcion] = useState('');
   const [err, setErr] = useState('');
+
   const submit = async (e) => {
     e.preventDefault();
-    try { await api.createPost({ materia, descripcion }); setMateria(''); setDescripcion(''); setErr(''); onCreated(); }
-    catch (x) { setErr(x.message); }
+    try {
+      await api.createPost({ materia, descripcion });
+      setMateria('');
+      setDescripcion('');
+      setErr('');
+      onCreated();
+    }
+    catch (x) {
+      setErr(x.message);
+    }
   };
+
   return (
     <form className="card" onSubmit={submit}>
       <h3>Publicar una materia</h3>
@@ -19,4 +29,6 @@ export default function PostForm({ onCreated }) {
       <button className="btn" type="submit">Publicar</button>
     </form>
   );
-}
+};
+
+export default PostForm;
