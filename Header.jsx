@@ -1,6 +1,7 @@
+
 import { useAuth } from '../context/AuthContext.jsx';
 
-export default function Header({ setPage }) {
+const Header = ({ setPage }) => {
   const { user, toggleTutor, setLoginOpen } = useAuth();
   return (
     <header className="header">
@@ -15,4 +16,6 @@ export default function Header({ setPage }) {
       </nav>
     </header>
   );
-}
+};
+
+export default Header;
