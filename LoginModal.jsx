@@ -1,8 +1,9 @@
+
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { api } from '../services/api.js';
 
-export default function LoginModal() {
+const LoginModal = () => {
   const { loginOpen, setLoginOpen, login } = useAuth();
   const [reg, setReg] = useState(false);
   const [f, setF] = useState({ matricula: '', nombre: '', password: '' });
@@ -28,4 +29,6 @@ export default function LoginModal() {
       </form>
     </div>
   );
-}
+};
+
+export default LoginModal;
