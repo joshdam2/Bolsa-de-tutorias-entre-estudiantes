@@ -1,4 +1,4 @@
-async function req(path, { method = 'GET', body } = {}) {
+/*async function req(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('bss_token');
   const res = await fetch('/api' + path, {
     method,
@@ -25,3 +25,25 @@ export const api = {
   setEstado: (id, estado) => req(`/bookings/${id}/estado`, { method: 'PUT', body: { estado } }),
   rate: (id, b) => req(`/bookings/${id}/rating`, { method: 'POST', body: b }),
 };
+*/
+
+const API_URL = import.meta.env.VITE_API_URL || '';
+
+async function req(path, { method = 'GET', body } = {}) {
+  const token = localStorage.getItem('bss_token');
+
+  const res = await fetch(`${API_URL}/api${path}`, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { Authorization: `Bearer ${token}` })
+    },
+    body: body && JSON.stringify(body),
+  });
+
+  const data = await res.json().catch(() => ({}));
+
+  if (!res.ok) throw new Error(data.error || 'Error de conexión');
+
+  return data;
+}
