@@ -27,12 +27,12 @@ export const api = {
 };
 */
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 async function req(path, { method = 'GET', body } = {}) {
   const token = localStorage.getItem('bss_token');
 
-  const res = await fetch(`${API_URL.replace}(/\/+$/, '')}/api${path}`, {
+  const res = await fetch(`${API_URL}/api${path}`, {
     method,
     headers: {
       'Content-Type': 'application/json',
